@@ -1,9 +1,10 @@
 from django.contrib import admin
+from django.db.models.aggregates import Count
 from django.template.response import TemplateResponse
 from django.utils.safestring import mark_safe
 from django.urls import path
 
-from courses.models import Category, Course, Lesson, Tag
+from courses.models import Category, Course, Lesson, Tag, Like,Comment
 from django import forms
 from ckeditor_uploader.widgets import CKEditorUploadingWidget
 
@@ -40,8 +41,9 @@ class MyAdminSite(admin.AdminSite):
         ] + super().get_urls()
     def stats_view(self, request):
         #Truy van thong ke
+        stats = Category.objects.annotate(count=Count('course__id')).values('id', 'name', 'count' )
         return TemplateResponse(request, 'admin/stats.html',{
-            'stats':Category.objects.all(),
+            'stats':stats
         })
 
 admin_site = MyAdminSite()
@@ -51,3 +53,5 @@ admin_site.register(Category)
 admin_site.register(Course)
 admin_site.register(Lesson, LessonAdmin)
 admin_site.register(Tag)
+admin_site.register(Comment)
+admin_site.register(Like)

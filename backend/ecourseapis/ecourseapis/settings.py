@@ -42,7 +42,16 @@ INSTALLED_APPS = [
     'courses.apps.CoursesConfig',
     'ckeditor',
     'ckeditor_uploader',
+    'rest_framework',
+    'drf_yasg',
 ]
+
+import cloudinary.api
+cloudinary.config(
+  	cloud_name = "dczz59gpu",
+  	api_key = "317245763431431",
+  	api_secret = "i5-2JWtJ_bMGqUwkTyTiVL8sTY4"
+)
 
 AUTH_USER_MODEL = 'courses.User'
 CKEDITOR_UPLOAD_PATH = "ckeditors/lessons/"
