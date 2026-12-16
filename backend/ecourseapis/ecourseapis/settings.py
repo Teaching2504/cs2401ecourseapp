@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'ckeditor_uploader',
     'rest_framework',
     'drf_yasg',
+    'oauth2_provider',
 ]
 
 import cloudinary.api
@@ -83,6 +84,11 @@ TEMPLATES = [
     },
 ]
 
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+    'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
+    )
+}
 WSGI_APPLICATION = 'ecourseapis.wsgi.application'
 
 
@@ -145,3 +151,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+CLIENT_ID = 'yjojjwLZ60w5j6hdsLNSf74UspSs5mISXCJQpzJG'
+CLIENT_SECRET = 'AL6Z2z31aSCd1YpYjNfre2xnPXcOWQeuJWdPqtFLAOMyHBcZEMj1LgPf9pqVvRoMLpCEqeGDZXHeFGKie2RBJEiTAakhwEMn4C45q0lMcWuhLASOyccnw7tW9UrDP4NK'
